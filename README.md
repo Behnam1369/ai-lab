@@ -10,10 +10,10 @@
    It only works with English characters
 
 ## How to setup
-run `uv pip install`
+run `uv sync`
 
 ## How to run
-run `python3 stats.py`
+run `uv run python stats.py`
 
 ## How to test
 run `uv run pytest`
