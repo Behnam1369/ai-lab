@@ -23,5 +23,6 @@ def test_new_line():
     assert result["word_count"] == 2
 
 def test_blank_text():
-    result = stats("")
-    assert result["word_count"] ==  0
+    result_1 = stats("")
+    result_2 = stats("  ")
+    assert result_1["word_count"] ==  0 & result_2["word_count"] ==  0
