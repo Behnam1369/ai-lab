@@ -16,4 +16,4 @@ run `uv pip install`
 run `python3 stats.py`
 
 ## How to test
-run `pytest` or `uv run pytest`
+run `uv run pytest`

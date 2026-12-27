@@ -21,3 +21,7 @@ def test_top_words():
 def test_new_line():
     result = stats("Hello\nworld")
     assert result["word_count"] == 2
+
+def test_blank_text():
+    result = stats("")
+    assert result["word_count"] ==  0
