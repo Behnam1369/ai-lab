@@ -1,7 +1,7 @@
 [project]
 name = "ai-lab"
 version = "0.1.0"
-description = "Add your description here"
+description = "We are learning AI"
 readme = "README.md"
 authors = [
     { name = "behnam1369", email = "behnam.aghaali@yahoo.com" }
