@@ -34,6 +34,22 @@ def fake_post(monkeypatch):
     return calls
 
 @pytest.fixture
+def fake_post_empty_content(monkeypatch):
+    "Replace requests.post inside the module under test."
+    calls = []
+
+    def _post(url, headers=None, json=None, timeout=None):
+        calls.append({"url": url, "headers": headers, "json": json, "timeout": timeout})
+
+        return FakeResponse(
+            status_code=200,
+            json_body={"choices": [{"message": {"content": "   "}}]},
+        )
+
+    monkeypatch.setattr(llm.requests, "post", _post)
+    return calls
+
+@pytest.fixture
 def fake_post_unexpected(monkeypatch):
     "Replace requests.post inside the module under test."
     calls = []
@@ -87,5 +103,9 @@ def test_missing_choices(fake_post_unexpected):
     assert response.status_code == 502
 
 def test_timeout_returns_502(fake_post_timeout):
+    response = client.post("/summarize", json={"text": "Hi there"})
+    assert response.status_code == 502
+
+def test_empty_content_502(fake_post_empty_content):
     response = client.post("/summarize", json={"text": "Hi there"})
     assert response.status_code == 502
