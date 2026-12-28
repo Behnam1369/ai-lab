@@ -15,5 +15,8 @@ run `uv sync`
 ## How to run
 run `uv run python stats.py`
 
+## How to run server
+run `uv run fastapi dev`
+
 ## How to test
 run `uv run pytest`
