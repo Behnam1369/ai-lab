@@ -10,7 +10,8 @@
    It only works with English characters
 
 ## How to setup
-run `uv sync`
+- run `uv sync`
+- obtain an openrouter api key and add it as `OPENROUTER_API_KEY` in the `.env` file
 
 ## How to run
 run `uv run python stats.py`
