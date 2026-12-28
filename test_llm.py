@@ -72,6 +72,11 @@ def test_empty_text(fake_post):
     assert response.status_code == 422
     assert fake_post == []
 
+def test_empty_payload(fake_post):
+    response = client.post("/summarize")
+    assert response.status_code == 422
+    assert fake_post == []    
+
 def test_long_text(fake_post):
     response = client.post("/summarize", json={"text": "this is a very long text. It is even longer than the base model limit. So the API is expected to return a 422 error."})
     assert response.status_code == 422

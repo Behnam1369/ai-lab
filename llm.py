@@ -6,13 +6,14 @@ logger = logging.getLogger(__name__)
 
 PROVIDER_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "nvidia/nemotron-3.5-super-vl:free"
-API_KEY = os.getenv("OPENROUTER_API_KEY")
+
 
 class LLMError(Exception):
     "Raised when the provider call fails or returns an unusable response."
 
 
 def call_llm(text: str) -> str:
+    API_KEY = os.getenv("OPENROUTER_API_KEY")
     payload = {
         "model": MODEL,
         "messages": [ { "role": "user", "content": f"please generate a short summary of this text: \n {text} " } ],
