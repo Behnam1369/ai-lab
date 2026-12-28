@@ -1,12 +1,14 @@
+from dotenv import load_dotenv
+load_dotenv()
+
+
 import logging
 import os
-from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, status
 from pydantic import BaseModel, Field
 from llm import LLMError, call_llm
 from stats import stats
 
-load_dotenv()
 
 logging.basicConfig(level=logging.INFO)
 
