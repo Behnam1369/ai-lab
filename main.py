@@ -9,12 +9,14 @@ from pydantic import BaseModel, Field
 from llm import LLMError, call_llm
 from stats import stats
 
-
 logging.basicConfig(level=logging.INFO)
 
 app = FastAPI()
 
 class WordStatsRequest(BaseModel):
+    text: str
+
+class Prompt(BaseModel):
     text: str
 
 class SummarizeRequest(BaseModel):
@@ -46,3 +48,19 @@ def summarize(req: SummarizeRequest):
         )
 
     return {"summary": summary}
+
+from ingest import employees, build_index
+from rag_helper import RAGBase
+
+@app.post("/chat")
+def chat(req: Prompt):
+    prompt = req.text.strip()
+    index = build_index(employees())
+
+    instructions = """
+    Your task is to answer questions from the employee records based on the provided context.
+    Use the context to find relevant information and provide accurate answers. If the answer is not found in the context, respond with "I don't know."
+    """
+
+    rag = RAGBase(index, instructions)
+    return {"answer": rag.ask(prompt)}
